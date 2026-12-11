@@ -1,13 +1,13 @@
 {
   "name": "Pratik Anurag",
   "shortName": "",
-  "title": "",
+  "title": "Senior Backend Engineer",
   "tagline": "",
-  "intro": "I build tools for server provisioning, inventory management, vulnerability patching, and database monitoring.",
-  "summary": "Software engineer on the Tools team at PhonePe, based in Bengaluru.",
+  "intro": "Previously at PhonePe, I built tools for server provisioning, inventory management, vulnerability patching, and database monitoring.",
+  "summary": "Senior Backend Engineer at YipitData, based in Bengaluru.",
   "yearsExperience": "X+ years",
   "location": "Bengaluru, India",
-  "availability": "SE @ PhonePe",
+  "availability": "Senior Backend Engineer at YipitData",
   "resumeHref": "/resume",
   "techHighlights": [
     "Go",
@@ -75,9 +75,9 @@
   ],
   "timeline": [
     {
-      "period": "2025 - Present",
-      "title": "Backend Engineer / Platform-minded IC",
-      "description": "Building APIs, background workflows, and internal tooling."
+      "period": "Current",
+      "title": "Senior Backend Engineer at YipitData",
+      "description": "Current position at YipitData."
     },
     {
       "period": "2023 - 2025",

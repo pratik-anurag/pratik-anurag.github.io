@@ -26,6 +26,7 @@ body::before { display: none; }
 .hero__content > div { max-width: 740px; }
 .hero-kicker { font-family: var(--font-mono); color: #d5b483; font-size: .67rem; letter-spacing: .1em; text-transform: uppercase; display: flex; flex-wrap: wrap; gap: 1rem; }
 .hero-kicker span { color: var(--text-soft); }
+.company-name--yipitdata, .hero-kicker .company-name--yipitdata { color: #0a3740; font-weight: 700; text-transform: none; letter-spacing: normal; white-space: nowrap; }
 .hero h1 { margin: 2rem 0 1rem; font-size: clamp(1.1rem, 2vw, 1.6rem); letter-spacing: .02em; color: #c2d0df; text-shadow: none; }
 .hero-statement { font-family: var(--font-heading); font-size: clamp(3.1rem, 6.5vw, 6.2rem); line-height: 1.04; letter-spacing: -.05em; font-weight: 600; margin: 0; }
 .hero-statement span { color: #b8cce1; }

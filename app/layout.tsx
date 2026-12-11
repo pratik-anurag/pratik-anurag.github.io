@@ -10,11 +10,11 @@ export const metadata: Metadata = {
     default: `${siteConfig.name} | ${siteConfig.title}`,
     template: `%s | ${siteConfig.name}`
   },
-  description: siteConfig.tagline,
+  description: siteConfig.summary,
   metadataBase: new URL(siteConfig.siteUrl),
   openGraph: {
     title: `${siteConfig.name} | ${siteConfig.title}`,
-    description: siteConfig.tagline,
+    description: siteConfig.summary,
     url: siteConfig.siteUrl,
     siteName: `${siteConfig.name} Portfolio`,
     images: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} | ${siteConfig.title}`,
-    description: siteConfig.tagline,
+    description: siteConfig.summary,
     images: [siteConfig.ogImage]
   }
 };

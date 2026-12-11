@@ -12,7 +12,7 @@ import { createMetadata, siteConfig } from "@/lib/site";
 
 export const metadata = createMetadata({
   title: `${siteConfig.name} | Garuna Kitarp`,
-  description: siteConfig.tagline,
+  description: siteConfig.summary,
   path: "/"
 });
 
@@ -29,6 +29,11 @@ export default function HomePage() {
           "@type": "Person",
           name: siteConfig.name,
           jobTitle: siteConfig.title,
+          worksFor: {
+            "@type": "Organization",
+            name: "YipitData",
+            url: "https://www.yipitdata.com/"
+          },
           description: siteConfig.summary,
           url: siteConfig.siteUrl,
           sameAs: siteConfig.socials.map((item) => item.href)
@@ -38,10 +43,10 @@ export default function HomePage() {
       <section className="hero">
         <div className="container hero__content">
           <div>
-            <p className="hero-kicker">Bengaluru, India <span>Software engineer @ PhonePe</span></p>
+            <p className="hero-kicker">{siteConfig.location} <span>Currently at <span className="company-name--yipitdata">YipitData</span></span></p>
             <h1>{siteConfig.name}</h1>
-            <p className="hero-statement">Software engineer.</p>
-            <p className="hero-summary">I build tools for server provisioning, inventory management, vulnerability patching, and database monitoring at PhonePe.</p>
+            <p className="hero-statement">{siteConfig.title}.</p>
+            <p className="hero-summary">{siteConfig.intro}</p>
             <div className="button-row">
               <Link className="button" href="/projects">Projects</Link>
               <Link className="ghost-button" href="/blog">Blog</Link>
@@ -62,9 +67,10 @@ export default function HomePage() {
               </p>
               <p>
                 I work at{" "}
-                <span style={{ color: "#c3a0f0", fontWeight: 700 }}>PhonePe</span> as a
-                Software Engineer in the Tools team. Previously, I worked at Kloud9,
-                Tekion and MetricStream. I hold a Bachelor&apos;s degree in Information
+                <span className="company-name--yipitdata">YipitData</span>{" "}
+                as a {siteConfig.title}. Previously, I was a Software Engineer on the{" "}
+                <span style={{ color: "#c3a0f0", fontWeight: 700 }}>PhonePe</span>{" "}
+                Tools team and worked at Kloud9, Tekion and MetricStream. I hold a Bachelor&apos;s degree in Information
                 Science and Engineering from{" "}
                 <span className="highlight-light-blue">
                   Dayananda Sagar College of Engineering
