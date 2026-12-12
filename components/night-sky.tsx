@@ -78,10 +78,23 @@ export function NightSky() {
     document.addEventListener("visibilitychange", restart);
     return () => { cancelAnimationFrame(frame); window.removeEventListener("resize",restart); motion.removeEventListener("change",restart); document.removeEventListener("visibilitychange", restart); };
   }, [lines, theme, cloudMotion]);
+  const effectsEnabled = theme === "dark" ? lines : cloudMotion;
+  const effectsLabel = theme === "dark" ? "Constellation effects" : "Cloud motion effects";
   return <>
     <canvas className="night-sky" data-scene={theme} ref={canvasRef} aria-hidden="true" />
-    {theme === "dark" ?
-      <button className="sky-toggle" type="button" onClick={() => setLines(!lines)} aria-pressed={lines}>Constellations {lines ? "on" : "off"}</button> :
-      <button className="sky-toggle sky-toggle--clouds" type="button" onClick={() => setCloudMotion(!cloudMotion)} aria-pressed={cloudMotion}>Cloud motion {cloudMotion ? "on" : "off"}</button>}
+    <button
+      className={`sky-toggle${theme === "light" ? " sky-toggle--clouds" : ""}`}
+      type="button"
+      onClick={() => theme === "dark" ? setLines(!lines) : setCloudMotion(!cloudMotion)}
+      aria-label={effectsLabel}
+      aria-pressed={effectsEnabled}
+      title={`${effectsEnabled ? "Disable" : "Enable"} ${effectsLabel.toLowerCase()}`}
+    >
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m14 3 2.4 6.6L23 12l-6.6 2.4L14 21l-2.4-6.6L5 12l6.6-2.4L14 3Z" />
+        <path d="M4 2v4M2 4h4M4 18v4M2 20h4" />
+        {!effectsEnabled && <path d="M3 3 21 21" />}
+      </svg>
+    </button>
   </>;
 }

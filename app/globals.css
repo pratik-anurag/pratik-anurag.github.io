@@ -107,14 +107,17 @@ input, textarea, select { background: var(--input-bg); color: var(--text); borde
 .company-name--phonepe { color: var(--company-phonepe); font-weight: 700; }
 .team-name { color: var(--team-accent); font-weight: 700; }
 .theme-toggle {
-  display: inline-flex; align-items: center; gap: .45rem;
-  min-height: 40px; padding: .4rem .8rem; margin-left: .35rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; margin-left: .35rem;
   border: 1px solid var(--line-strong); border-radius: 24px;
   background: transparent; color: var(--text); cursor: pointer;
   font-size: .875rem; line-height: 1.5; white-space: nowrap;
 }
 .theme-toggle:hover { background: var(--accent-soft); border-color: var(--accent); }
 .theme-toggle svg { flex-shrink: 0; }
+.sky-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--text); }
+.sky-toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.sky-toggle:hover { background: var(--surface-strong); }
 :root[data-theme="light"] .night-sky[data-scene="dark"],
 :root[data-theme="dark"] .night-sky[data-scene="light"] { visibility: hidden; }
 .button--secondary { background: transparent; border-color: var(--line); color: var(--text); }
@@ -128,7 +131,6 @@ input, textarea, select { background: var(--input-bg); color: var(--text); borde
 @media(max-width:820px) { .theme-toggle { margin-left: 0; } }
 @media(max-width:640px) {
   .site-header__inner { position: relative; }
-  .theme-toggle { position: absolute; top: 1rem; right: 0; width: 40px; height: 40px; padding: 0; justify-content: center; }
-  .theme-toggle span { display: none; }
+  .theme-toggle { position: absolute; top: 1rem; right: 0; }
 }
 @media(prefers-reduced-motion:reduce) { .sky-toggle--clouds { display: none; } }
