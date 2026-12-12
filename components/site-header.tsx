@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navigation, siteConfig } from "@/lib/site";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -46,6 +47,7 @@ export function SiteHeader() {
           >
             Resume
           </Link>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

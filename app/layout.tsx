@@ -3,6 +3,8 @@ import "@/app/globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { NightSky } from "@/components/night-sky";
+import { ThemeProvider } from "@/components/theme-provider";
+import { themeBootstrap } from "@/lib/theme";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -40,13 +42,16 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
       <body>
-        <NightSky />
-        <div className="site-frame">
-          <SiteHeader />
-          <main>{children}</main>
-          <SiteFooter />
-        </div>
+        <ThemeProvider>
+          <NightSky />
+          <div className="site-frame">
+            <SiteHeader />
+            <main>{children}</main>
+            <SiteFooter />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

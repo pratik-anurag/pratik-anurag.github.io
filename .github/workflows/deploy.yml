@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test portfolio themes and scene rendering
+        run: npm run test:theme
+
       - name: Setup Go
         uses: actions/setup-go@v5
         with:

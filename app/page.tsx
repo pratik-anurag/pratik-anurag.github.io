@@ -69,7 +69,7 @@ export default function HomePage() {
                 I work at{" "}
                 <span className="company-name--yipitdata">YipitData</span>{" "}
                 as a {siteConfig.title}. Previously, I was a Software Engineer on the{" "}
-                <span style={{ color: "#c3a0f0", fontWeight: 700 }}>PhonePe</span>{" "}
+                <span className="company-name--phonepe">PhonePe</span>{" "}
                 Tools team and worked at Kloud9, Tekion and MetricStream. I hold a Bachelor&apos;s degree in Information
                 Science and Engineering from{" "}
                 <span className="highlight-light-blue">
@@ -83,7 +83,7 @@ export default function HomePage() {
               </p>
               <p>
                 I&apos;m a{" "}
-                <span style={{ color: "#f49393", fontWeight: 700 }}>Manchester United</span>{" "}
+                <span className="team-name">Manchester United</span>{" "}
                 fan. I play football and cricket, watch matches, and quiz on Tuesdays.
               </p>
             </div>
