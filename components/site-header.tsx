@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navigation, siteConfig } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { EffectsToggle } from "@/components/effects-toggle";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -12,15 +13,14 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container site-header__inner">
         <Link className="brand" href="/">
-          <span className="brand__mark">PA</span>
+          <span className="brand__mark" aria-hidden="true">PA</span>
           <span className="brand__text">
-            <strong>{siteConfig.shortName}</strong>
-            <span>{siteConfig.title}</span>
+            <strong>{siteConfig.shortName || siteConfig.name}</strong>
           </span>
         </Link>
 
         <nav className="site-nav" aria-label="Primary">
-          {navigation.map((item) => {
+          {navigation.filter(item => item.href !== "/").map((item) => {
             const isActive =
               item.href === "/"
                 ? pathname === item.href
@@ -47,8 +47,11 @@ export function SiteHeader() {
           >
             Resume
           </Link>
-          <ThemeToggle />
         </nav>
+        <div className="display-controls" role="group" aria-label="Display settings">
+          <ThemeToggle />
+          <EffectsToggle />
+        </div>
       </div>
     </header>
   );

@@ -70,6 +70,9 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://pratik-anurag.github.io
 
+      - name: Verify portfolio layout and local links
+        run: npm run test:home
+
       - name: Check demo deployment files
         run: |
           test -s out/projects/esplain/playground/index.html

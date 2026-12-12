@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:theme": "node --test scripts/test-theme.cjs"
+    "test:theme": "node --test scripts/test-theme.cjs",
+    "test:home": "node scripts/check-home.cjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

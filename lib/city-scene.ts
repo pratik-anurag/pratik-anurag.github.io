@@ -14,16 +14,22 @@ export function drawCity(ctx: CanvasRenderingContext2D, w: number, h: number, li
     columns: "rgba(218,185,130,.26)", crown: "rgba(216,192,142,.45)",
     trainWindows: "rgba(217,224,211,.45)"
   };
-  // A composed Bengaluru skyline; landmarks are illustrative, not geographically aligned.
+  // Draw every building in the same coordinate system so the background cannot
+  // dwarf the landmarks on smaller canvases. Leave the upper half to the sky.
+  ctx.save();
+  const cityScale = Math.min(w / 760, h / 400);
+  const cityWidth = w / cityScale;
+  ctx.translate(0, h - 12 * cityScale);
+  ctx.scale(cityScale, cityScale);
   for (let layer = 0; layer < 3; layer++) {
-    const base = h - layer * 14;
-    const bw = 32 + layer * 15;
+    const base = -18 + layer * 8;
+    const bw = 48 + layer * 19;
     ctx.fillStyle = palette.layers[layer];
-    for (let i=0; i < w/bw+1; i++) {
-      const height = 35 + ((i * 73 + layer * 41) % 115) + layer * 18;
+    for (let i=0; i < cityWidth/bw+1; i++) {
+      const height = 35 + ((i * 73 + layer * 41) % 72);
       const x = i * bw, y = base-height;
       ctx.fillRect(x,y,bw-2,height+50);
-      if (i%5===0) ctx.fillRect(x+bw*.48,y-22,2,22);
+      if (i%5===0) ctx.fillRect(x+bw*.48,y-8,1,8);
       for (let row=0; row<height/11-1; row++) for (let col=0; col<bw/9-1; col++) {
         if ((i*17+row*7+col*13+layer)%9>2) continue;
         ctx.fillStyle = (row+col)%4===0 ? palette.windowCool : palette.windowWarm;
@@ -32,15 +38,11 @@ export function drawCity(ctx: CanvasRenderingContext2D, w: number, h: number, li
       ctx.fillStyle = palette.layers[layer];
     }
   }
-  ctx.save();
-  const cityScale = Math.min(1, w / 760);
-  ctx.translate(0, h - 20);
-  ctx.scale(cityScale, cityScale);
-  const cityWidth = w / cityScale;
   
   // Vidhana Soudha: broad colonnade, stepped entrance and central dome.
   ctx.save();
-  ctx.translate(cityWidth * .27, 0);
+  ctx.translate(cityWidth * .29, 0);
+  ctx.scale(1, .72);
   ctx.fillStyle = palette.soudha;
   ctx.fillRect(-116, -132, 232, 125);
   ctx.fillRect(-126, -141, 252, 10);
@@ -67,6 +69,7 @@ export function drawCity(ctx: CanvasRenderingContext2D, w: number, h: number, li
   // UB City-inspired tower: tall shaft and tiered, illuminated crown.
   ctx.save();
   ctx.translate(cityWidth * .76, 0);
+  ctx.scale(.85, .78);
   ctx.fillStyle = palette.tower;
   ctx.fillRect(-30, -222, 60, 220);
   ctx.fillRect(-22, -243, 44, 22);
@@ -97,7 +100,7 @@ export function drawCity(ctx: CanvasRenderingContext2D, w: number, h: number, li
   if (light) {
     // Rain-tree canopies frame the city without covering the landmarks.
     for (const x of [-20, w + 20]) {
-      const radius = Math.min(94, w * .15);
+      const radius = 72 * cityScale;
       ctx.fillStyle = "#3b5963";
       ctx.fillRect(x - 3, h - radius * .7, 6, radius);
       ctx.beginPath();

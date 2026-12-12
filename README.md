@@ -305,9 +305,10 @@ canvas from flashing during hydration. Theme changes synchronize across tabs.
 Dark mode retains the catalog-based night sky. Light mode renders drifting clouds
 and an illustrative Bengaluru sunset with Vidhana Soudha, a UB City-inspired
 tower, the Namma Metro, and rain-tree canopies. Both scenes use the same landmark
-geometry, not a geographic map. The cloud-motion control pauses light-mode
-animation; reduced-motion preferences disable animation automatically, and
-background tabs pause their rendering loops.
+geometry, not a geographic map. The scene is contained within the homepage
+introduction. The header's effects icon pauses animation in either mode;
+reduced-motion preferences disable animation automatically, and offscreen scenes
+and background tabs pause their rendering loops.
 
 YipitData is plain text with no background, underline, or link, using the exact
 brand color `#0a3740` in both modes. Reading surfaces,
@@ -316,3 +317,8 @@ project demos retain their own styling.
 
 Run `npm run test:theme` for preference/bootstrap, contrast, static-scene, and
 responsive drawing checks. `npm run build` validates the complete static export.
+
+The homepage puts selected projects before experience and writing. Featured
+EsPlain and Arpkit cards use screenshots of the actual demos with synthetic
+presets. After building, run `npm run test:home` to check section order, preview
+images, icon controls, and exported local links.

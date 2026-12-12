@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "@/app/globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { NightSky } from "@/components/night-sky";
 import { ThemeProvider } from "@/components/theme-provider";
 import { themeBootstrap } from "@/lib/theme";
 import { siteConfig } from "@/lib/site";
@@ -45,7 +44,6 @@ export default function RootLayout({
       <head><script dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
       <body>
         <ThemeProvider>
-          <NightSky />
           <div className="site-frame">
             <SiteHeader />
             <main>{children}</main>

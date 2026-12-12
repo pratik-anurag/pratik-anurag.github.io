@@ -11,8 +11,8 @@ export const siteConfig = {
 export const navigation = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-  { href: "/notes", label: "Learning" }
+  { href: "/blog", label: "Writing" },
+  { href: "/notes", label: "Notes" }
 ];
 
 export function createMetadata({
